@@ -88,9 +88,7 @@ export class RedisPubSubAdapter implements PubSubPort {
     this.sub.on("message", this.onMessage);
 
     this.pingFn = options.ping ?? (async () => {
-      if (this.pub.status === "wait" || this.pub.status === "connecting") {
-        await awaitRedisHandshake(this.pub);
-      }
+      await awaitRedisHandshake(this.pub);
       await this.pub.ping();
     });
   }
@@ -157,9 +155,7 @@ export class RedisPubSubAdapter implements PubSubPort {
         throw new Error("RedisPubSubAdapter is closed");
       }
       if (this.emitter.listenerCount(topic) === 0) {
-        if (this.sub.status === "wait" || this.sub.status === "connecting") {
-          await awaitRedisHandshake(this.sub);
-        }
+        await awaitRedisHandshake(this.sub);
         await this.sub.subscribe(channel);
       }
       this.emitter.on(topic, wrapped);

@@ -1,10 +1,11 @@
+import { EventEmitter } from "node:events";
 import { createServer } from "node:net";
 import { Writable } from "node:stream";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { createLogger } from "@/core/logger";
 import { parseEnv } from "@/env";
-import { createRedisClient, defaultRedisRetryStrategy } from "@/infra/redis/client";
+import { awaitRedisHandshake, createRedisClient, defaultRedisRetryStrategy } from "@/infra/redis/client";
 
 async function getClosedPort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -89,5 +90,80 @@ describe("redis client factory", () => {
 
     const entries = logs.entries();
     expect(entries.some(entry => entry.level === 40 && String(entry.msg).includes("Redis"))).toBe(true);
+  });
+});
+
+describe("awaitRedisHandshake", () => {
+  class StubHandshakeClient extends EventEmitter {
+    status: string;
+    connectCalls = 0;
+
+    constructor(status: string, private readonly onConnect?: () => Promise<void>) {
+      super();
+      this.status = status;
+    }
+
+    async connect(): Promise<void> {
+      this.connectCalls++;
+      if (this.onConnect) {
+        await this.onConnect();
+      }
+    }
+  }
+
+  it("waits for ready when status is connect", async () => {
+    const client = new StubHandshakeClient("connect");
+    let settled = false;
+
+    const promise = awaitRedisHandshake(client).then(() => {
+      settled = true;
+    });
+
+    await Promise.resolve();
+    expect(settled).toBe(false);
+
+    client.status = "ready";
+    client.emit("ready");
+    await promise;
+    expect(settled).toBe(true);
+    expect(client.connectCalls).toBe(0);
+  });
+
+  it("rejects when status is connect and close or error fires before ready", async () => {
+    const closeClient = new StubHandshakeClient("connect");
+    const closePromise = awaitRedisHandshake(closeClient);
+    closeClient.emit("close");
+    await expect(closePromise).rejects.toThrow("Redis connection closed before ready");
+
+    const errorClient = new StubHandshakeClient("connect");
+    const errorPromise = awaitRedisHandshake(errorClient);
+    errorClient.emit("error", new Error("handshake failed"));
+    await expect(errorPromise).rejects.toThrow("handshake failed");
+  });
+
+  it("keeps waiting for ready when connect() from wait leaves status at connect", async () => {
+    const client = new StubHandshakeClient("wait", async () => {
+      client.status = "connect";
+    });
+    let settled = false;
+
+    const promise = awaitRedisHandshake(client).then(() => {
+      settled = true;
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(client.connectCalls).toBe(1);
+    expect(settled).toBe(false);
+
+    client.status = "ready";
+    client.emit("ready");
+    await promise;
+    expect(settled).toBe(true);
+  });
+
+  it.each(["ready", "reconnecting", "close", "end"])("returns immediately when status is %s", async (status) => {
+    const client = new StubHandshakeClient(status);
+    await expect(awaitRedisHandshake(client)).resolves.toBeUndefined();
+    expect(client.connectCalls).toBe(0);
   });
 });
