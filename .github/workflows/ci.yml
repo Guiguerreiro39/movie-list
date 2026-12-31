@@ -1,0 +1,188 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: api/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: api/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Verify Drizzle migrations are up to date
+        run: |
+          pnpm db:generate
+          git diff --exit-code src/infra/db/migrations
+          test -z "$(git status --porcelain src/infra/db/migrations)"
+
+  integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: api/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: api/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Start Compose dependencies
+        run: docker compose up -d --wait postgres redis s3 s3-init
+
+      - name: Run integration tests
+        run: pnpm test:integration
+
+      - name: Stop Compose dependencies
+        if: always()
+        run: docker compose down -v
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: mobile/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: mobile/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Orval API Codegen Drift
+        run: |
+          pnpm generate:api
+          git diff --exit-code src/shared/api/generated
+          test -z "$(git status --porcelain src/shared/api/generated)"
+
+      - name: Verify Design Tokens
+        run: pnpm verify:tokens
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint & Format
+        run: pnpm biome ci --error-on-warnings .
+
+      - name: Unit & Contract Tests
+        run: pnpm test
+
+      - name: CNG Prebuild Validation
+        run: CI=1 npx expo prebuild --clean --no-install
+
+      - name: Metro Multi-Platform Export
+        run: CI=1 npx expo export --platform all
+
+  contract-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: api/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: api/pnpm-lock.yaml
+
+      - name: Install api dependencies
+        working-directory: api
+        run: pnpm install --frozen-lockfile
+
+      - name: Diff API OpenAPI document against mobile/openapi.json
+        working-directory: api
+        run: |
+          pnpm --silent openapi:dump > /tmp/openapi.json
+          diff -u ../mobile/openapi.json /tmp/openapi.json
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configurations
+        run: |
+          docker compose -f api/docker-compose.yml config --quiet
+          sed '/exclude_from_hc:/d' api/docker-compose.coolify.yml | \
+            APP_IMAGE=ghcr.io/guiguerreiro39/movie-list-api:latest \
+            DATABASE_URL=postgresql://u:p@pg:5432/movie_list \
+            REDIS_URL=redis://redis:6379 \
+            BETTER_AUTH_SECRET=01234567890123456789012345678901 \
+            BETTER_AUTH_URL=https://api.movie-list.example.com \
+            S3_BUCKET=movie-list-uploads \
+            docker compose -f - config --quiet
+
+      - name: Build api image
+        run: docker build -t movie-list-api:ci api

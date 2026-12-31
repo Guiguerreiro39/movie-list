@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    name: Evaluate Release
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.release-please.outputs.releases_created }}
+      api_release_created: ${{ steps.release-please.outputs.api--release_created }}
+      api_tag_name: ${{ steps.release-please.outputs.api--tag_name }}
+      api_version: ${{ steps.release-please.outputs.api--version }}
+      mobile_release_created: ${{ steps.release-please.outputs.mobile--release_created }}
+      mobile_tag_name: ${{ steps.release-please.outputs.mobile--tag_name }}
+      mobile_version: ${{ steps.release-please.outputs.mobile--version }}
+    steps:
+      - name: Run Release-Please
+        id: release-please
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish-api:
+    name: Publish api image
+    needs: release
+    if: needs.release.outputs.api_release_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}-api
+          tags: |
+            type=raw,value=${{ needs.release.outputs.api_version }}
+            type=raw,value=${{ needs.release.outputs.api_tag_name }}
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - name: Build and push api image
+        id: push
+        uses: docker/build-push-action@v6
+        with:
+          context: api
+          file: api/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=movie-list-api
+          cache-to: type=gha,mode=max,scope=movie-list-api
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ${{ fromJSON(steps.meta.outputs.json).tags[0] }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  deploy-coolify:
+    needs: [release, publish-api]
+    if: needs.release.outputs.api_release_created == 'true'
+    uses: ./.github/workflows/deploy-coolify.yml
+    secrets: inherit

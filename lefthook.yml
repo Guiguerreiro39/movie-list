@@ -1,0 +1,33 @@
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      root: "api/"
+      glob: "*.{js,mjs,cjs,ts,mts,cts,tsx}"
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    biome:
+      root: "mobile/"
+      glob: "*.{js,ts,jsx,tsx,json,jsonc,css}"
+      run: pnpm exec biome check --write --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: |
+        msg_file="$(cd "$(dirname "{1}")" && pwd)/$(basename "{1}")"
+        if [ -x api/node_modules/.bin/commitlint ]; then
+          pnpm --dir api exec commitlint --config ../commitlint.config.mjs --edit "$msg_file"
+        elif [ -x mobile/node_modules/.bin/commitlint ]; then
+          pnpm --dir mobile exec commitlint --config ../commitlint.config.mjs --edit "$msg_file"
+        else
+          echo "commitlint not found in api/node_modules or mobile/node_modules; run pnpm install in api/ or mobile/." >&2
+          exit 1
+        fi
+
+pre-push:
+  commands:
+    prevent-direct-default-branch-push:
+      run: bash scripts/check-branch-push.sh
+      use_stdin: true
