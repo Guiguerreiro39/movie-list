@@ -195,7 +195,7 @@ describe("release pipeline", () => {
   it("checks pull request titles with the eleven conventional commit types", () => {
     const content = readFileSync(path.join(MONOREPO_ROOT, ".github/workflows/pr-title.yml"), "utf8");
 
-    expect(content).toContain("pull_request_target:");
+    expect(content).toContain("pull_request:");
     expect(content).toContain("pull-requests: read");
     expect(content).toContain("Lint PR Title (Conventional Commits)");
     expect(content).toContain("amannn/action-semantic-pull-request@v6");
