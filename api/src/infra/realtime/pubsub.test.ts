@@ -245,4 +245,51 @@ describe("redisPubSubAdapter", () => {
     expect(logEntries.some(entry => entry.msg.includes("pub") || entry.msg.includes("error"))).toBe(true);
     expect(logEntries.some(entry => entry.msg.toLowerCase().includes("publish"))).toBe(true);
   });
+
+  it("waits for duplicated sub to reach ready from connect state before subscribing", async () => {
+    const env = parseEnv({ NODE_ENV: "test", LOG_LEVEL: "silent" });
+    const logger = createLogger(env);
+    const bus = new FakeRedisPubSubBus();
+    const pub = new FakeRedisClient(bus, { connectionName: "api" });
+    const pubsub = new RedisPubSubAdapter({
+      pub,
+      prefix: "myapp",
+      logger,
+    });
+    cleanups.push(() => pubsub.close());
+
+    const sub = pub.duplicated[0];
+    sub.status = "connect";
+
+    const originalSubscribe = sub.subscribe.bind(sub);
+    sub.subscribe = async (...channels: string[]): Promise<number> => {
+      if (sub.status !== "ready") {
+        throw new Error("Stream isn't writeable and enableOfflineQueue options is false");
+      }
+      return originalSubscribe(...channels);
+    };
+
+    const received: unknown[] = [];
+    let subscribed = false;
+    const subscribePromise = pubsub.subscribe("tasks:u1", evt => void received.push(evt)).then((unsub) => {
+      subscribed = true;
+      return unsub;
+    });
+
+    await new Promise(resolve => setTimeout(resolve, 10));
+    expect(subscribed).toBe(false);
+    expect(bus.subscribeCalls).toEqual([]);
+
+    sub.status = "ready";
+    sub.emit("ready");
+
+    const unsub = await subscribePromise;
+    expect(subscribed).toBe(true);
+    expect(bus.subscribeCalls).toEqual(["myapp:pubsub:tasks:u1"]);
+
+    await pubsub.publish("tasks:u1", { action: "create", data: { id: "42" } });
+    expect(received).toHaveLength(1);
+
+    await unsub();
+  });
 });

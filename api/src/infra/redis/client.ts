@@ -39,9 +39,10 @@ export async function awaitRedisHandshake(client: Pick<RedisLifecycleClient, "st
   }
   if (client.status === "wait") {
     await client.connect();
-    return;
   }
-  if (client.status !== "connecting") {
+  // Re-read status dynamically because connect() mutates it asynchronously.
+  const currentStatus: string = client.status;
+  if (currentStatus !== "connecting" && currentStatus !== "connect") {
     return;
   }
 
@@ -74,9 +75,7 @@ export async function awaitRedisHandshake(client: Pick<RedisLifecycleClient, "st
 }
 
 export async function pingRedisClient(client: Redis): Promise<void> {
-  if (client.status === "wait" || client.status === "connecting") {
-    await awaitRedisHandshake(client);
-  }
+  await awaitRedisHandshake(client);
   await client.ping();
 }
 
