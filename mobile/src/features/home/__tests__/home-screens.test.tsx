@@ -22,7 +22,7 @@ describe("HomeScreen", () => {
 
   it("embeds the shared ThemeSwitcher with Light, Dark, and System modes and updates theme state", () => {
     const { getByLabelText, getByText, observability } = renderWithProviders(<HomeScreen />, {
-      initialPreset: "warm-tactile",
+      initialPreset: "kino",
       initialColorScheme: "light",
     });
 

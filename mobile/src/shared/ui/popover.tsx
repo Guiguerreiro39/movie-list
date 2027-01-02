@@ -13,7 +13,7 @@ import { useOptionalTheme } from "@/shared/ui/theme-provider";
 import { getOverlayFillStyle, getWebClickGuardProps } from "@/shared/ui/web-overlay";
 
 const PRESET_POPOVER_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-sm",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

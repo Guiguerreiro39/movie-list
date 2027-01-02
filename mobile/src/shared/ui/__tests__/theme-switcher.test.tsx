@@ -28,12 +28,12 @@ describe("ThemeSwitcher Widget", () => {
         <ThemeSwitcher />
         <ThemeObserver />
       </View>,
-      { initialPreset: "warm-tactile", initialColorScheme: "light" },
+      { initialPreset: "kino", initialColorScheme: "light" },
     );
 
-    expect(screen.getByTestId("active-preset")).toHaveTextContent("warm-tactile");
+    expect(screen.getByTestId("active-preset")).toHaveTextContent("kino");
     expect(
-      screen.getByRole("button", { name: /Warm Tactile Studio/i }).props.accessibilityState,
+      screen.getByRole("button", { name: /KINO — Projection Room/i }).props.accessibilityState,
     ).toMatchObject({ selected: true });
 
     fireEvent.press(screen.getByRole("button", { name: /Editorial Slate/i }));
@@ -51,7 +51,7 @@ describe("ThemeSwitcher Widget", () => {
         <ThemeSwitcher />
         <ThemeObserver />
       </View>,
-      { initialPreset: "warm-tactile", initialColorScheme: "light" },
+      { initialPreset: "kino", initialColorScheme: "light" },
     );
 
     expect(screen.getByTestId("active-mode")).toHaveTextContent("light");
@@ -79,7 +79,7 @@ describe("ThemeSwitcher Widget", () => {
     });
 
     const selectedPreset = screen.getByRole("button", { name: /Neo-Brutalist Studio/i });
-    const unselectedPreset = screen.getByRole("button", { name: /Warm Tactile Studio/i });
+    const unselectedPreset = screen.getByRole("button", { name: /KINO — Projection Room/i });
     const selectedMode = screen.getByRole("button", { name: /^Dark$/i });
     const unselectedMode = screen.getByRole("button", { name: /^Light$/i });
 

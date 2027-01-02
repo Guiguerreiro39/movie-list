@@ -249,7 +249,7 @@ describe("layout route guards", () => {
     it("renders auth stack with themed content background for unauthenticated visitors", () => {
       const { getByTestId, queryByTestId } = renderWithProviders(<AuthLayoutGuard />, {
         user: null,
-        initialPreset: "warm-tactile",
+        initialPreset: "kino",
         initialColorScheme: "dark",
       });
 
@@ -258,7 +258,7 @@ describe("layout route guards", () => {
       expect(mockRouterState.stackScreenOptions).toMatchObject({
         headerShown: false,
         contentStyle: {
-          backgroundColor: resolveThemeColor("warm-tactile", "dark", "background"),
+          backgroundColor: resolveThemeColor("kino", "dark", "background"),
         },
       });
     });

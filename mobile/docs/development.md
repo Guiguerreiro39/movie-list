@@ -92,7 +92,7 @@ Transform this template into your organization's mobile app:
 
 Change visual identity without modifying screen markup:
 
-1. **Choose or Edit Theme Presets**: Built-in presets are `warm-tactile` (default), `editorial-slate`, and `neo-brutalist`, each with `light` and `dark` palettes.
+1. **Choose or Edit Theme Presets**: Built-in presets are `kino` (default), `editorial-slate`, and `neo-brutalist`, each with `light` and `dark` palettes.
 2. **Update Canonical Spec ([`DESIGN.md`](../../DESIGN.md))**: Update the YAML frontmatter (`colors`, `typography`, `rounded`) as the single source of truth.
 3. **Sync Space-Separated HSL Channels**: Update `:root` / `.dark` in [`global.css`](../global.css) and preset palettes/elevation metadata in `src/shared/lib/theme/tokens.ts` and `src/shared/lib/theme/presets.ts`.
 4. **Verify Token Parity & Hygiene**:

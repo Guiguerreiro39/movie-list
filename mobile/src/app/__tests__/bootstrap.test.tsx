@@ -245,7 +245,7 @@ describe("useAppBootstrap", () => {
     }
   });
 
-  it("hydrates bundled Quicksand and JetBrains Mono font weights before hiding splash screen", async () => {
+  it("hydrates bundled Fraunces, Plus Jakarta Sans, and JetBrains Mono font weights before hiding splash screen", async () => {
     const observability = createSpyObservability();
     const composition = createAppComposition({
       observability,
@@ -267,12 +267,15 @@ describe("useAppBootstrap", () => {
 
       expect(mockExpoFont.loadedFontMaps).toHaveLength(1);
       expect(Object.keys(mockExpoFont.loadedFontMaps[0] ?? {}).sort()).toEqual([
+        "Fraunces-Bold",
+        "Fraunces-Italic",
+        "Fraunces-SemiBold",
         "JetBrainsMono-Bold",
         "JetBrainsMono-Regular",
-        "Quicksand-Bold",
-        "Quicksand-Medium",
-        "Quicksand-Regular",
-        "Quicksand-SemiBold",
+        "PlusJakartaSans-Bold",
+        "PlusJakartaSans-Medium",
+        "PlusJakartaSans-Regular",
+        "PlusJakartaSans-SemiBold",
       ]);
       expect(mockSplashScreen.hideCalls).toBe(1);
       observability.assertNoDefects();

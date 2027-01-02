@@ -96,28 +96,23 @@ describe("TactilePressable", () => {
     observability.assertNoDefects();
   });
 
-  it("compresses warm-tactile shadow toward zero without outward overflow", () => {
+  it("keeps kino flat without offset shadow and uses crisp vertical micro-press", () => {
     const { observability } = renderWithProviders(
-      <TactileHarness testID="warm-btn" label="Warm press" />,
+      <TactileHarness testID="kino-btn" label="Kino press" />,
       {
-        initialPreset: "warm-tactile",
+        initialPreset: "kino",
         initialColorScheme: "dark",
       },
     );
 
-    const button = screen.getByTestId("warm-btn");
-    const restShadow = parseShadowOffsets(extractBoxShadow(button.props.style));
-    expect(restShadow).toEqual({ x: 4, y: 4 });
+    const button = screen.getByTestId("kino-btn");
+    expect(extractBoxShadow(button.props.style)).toBe("none");
 
     fireEvent(button, "pressIn");
 
-    const pressedButton = screen.getByTestId("warm-btn");
-    const pressedShadow = parseShadowOffsets(extractBoxShadow(pressedButton.props.style));
-    const pressedTranslate = extractTranslate(pressedButton.props.style);
-    expect(pressedTranslate).toEqual({ x: 2, y: 2 });
-    expect(pressedShadow).toEqual({ x: 0, y: 0 });
-    expect(pressedTranslate.x + pressedShadow.x).toBeLessThanOrEqual(restShadow.x);
-    expect(pressedTranslate.y + pressedShadow.y).toBeLessThanOrEqual(restShadow.y);
+    const pressedButton = screen.getByTestId("kino-btn");
+    expect(extractBoxShadow(pressedButton.props.style)).toBe("none");
+    expect(extractTranslate(pressedButton.props.style)).toEqual({ x: 0, y: 1 });
     observability.assertNoDefects();
   });
 
@@ -178,7 +173,7 @@ describe("TactilePressable", () => {
     observability.assertNoDefects();
   });
 
-  it("keeps outline Button border width in warm-tactile and respects explicit caller border-4/border-0 on TactilePressable", () => {
+  it("keeps outline Button border width in kino and respects explicit caller border-4/border-0 on TactilePressable", () => {
     const { observability } = renderWithProviders(
       <>
         <Button testID="warm-flat-outline" variant="outline" elevated={false}>
@@ -191,7 +186,7 @@ describe("TactilePressable", () => {
           <Text>Zero</Text>
         </TactilePressable>
       </>,
-      { initialPreset: "warm-tactile" },
+      { initialPreset: "kino" },
     );
 
     expect(

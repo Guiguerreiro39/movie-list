@@ -18,9 +18,9 @@ describe("createMmkvKvStore", () => {
     const kv = createMmkvKvStore({ id: "test-mmkv-instance" });
     expect(kv.getString("missing")).toBeUndefined();
 
-    kv.set("theme", "warm-tactile");
-    expect(kv.getString("theme")).toBe("warm-tactile");
-    expect(mockMmkv.getStore("test-mmkv-instance").get("theme")).toBe("warm-tactile");
+    kv.set("theme", "kino");
+    expect(kv.getString("theme")).toBe("kino");
+    expect(mockMmkv.getStore("test-mmkv-instance").get("theme")).toBe("kino");
 
     kv.delete("theme");
     expect(kv.getString("theme")).toBeUndefined();

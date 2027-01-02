@@ -13,7 +13,7 @@ import { cn } from "@/shared/lib/utils";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_SKELETON_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-lg",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

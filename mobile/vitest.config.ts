@@ -99,7 +99,7 @@ export default defineConfig({
         replacement: path.resolve(__dirname, "src/test/mocks/adapters/mock-expo-font.ts"),
       },
       {
-        find: /^@expo-google-fonts\/(?:quicksand|jetbrains-mono)(?:\/.*)?$/,
+        find: /^@expo-google-fonts\/(?:fraunces|plus-jakarta-sans|jetbrains-mono)(?:\/.*)?$/,
         replacement: path.resolve(__dirname, "src/test/mocks/adapters/mock-google-fonts.ts"),
       },
       {

@@ -20,7 +20,7 @@ const MEASURABLE_NODE_MOCK = {
 describe("ShowcaseScreen Feature Slice", () => {
   it("renders Tokens tab by default with ThemeSwitcher and updates preset and color scheme in real time", () => {
     const { kvStore, observability } = renderWithProviders(<ShowcaseScreen />, {
-      initialPreset: "warm-tactile",
+      initialPreset: "kino",
       initialColorScheme: "light",
     });
 
@@ -28,7 +28,7 @@ describe("ShowcaseScreen Feature Slice", () => {
     expect(screen.getByText("Semantic Color Tokens")).toBeTruthy();
     expect(screen.getByText("Typography Scale")).toBeTruthy();
     expect(screen.getByText("Tactile Elevation Physics")).toBeTruthy();
-    expect(screen.getByTestId("showcase-active-theme")).toHaveTextContent("warm-tactile · light");
+    expect(screen.getByTestId("showcase-active-theme")).toHaveTextContent("kino · light");
 
     fireEvent.press(screen.getByRole("button", { name: /Neo-Brutalist Studio/i }));
     expect(screen.getByTestId("showcase-active-theme")).toHaveTextContent("neo-brutalist · light");
@@ -43,7 +43,7 @@ describe("ShowcaseScreen Feature Slice", () => {
 
   it("uses horizontal-only safe area edges, single-line tabs, adaptive swatches, and contrast-safe tactile demo", () => {
     const { observability } = renderWithProviders(<ShowcaseScreen />, {
-      initialPreset: "warm-tactile",
+      initialPreset: "kino",
       initialColorScheme: "dark",
     });
 

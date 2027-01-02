@@ -14,7 +14,7 @@ import { getWebClickGuardProps, useWebToggleDedup } from "@/shared/ui/web-overla
 const CHECKBOX_HIT_SLOP = { top: 10, bottom: 10, left: 10, right: 10 } as const;
 
 const PRESET_CHECKBOX_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-md",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-sm",
   "neo-brutalist": "rounded-none",
 };

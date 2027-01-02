@@ -8,6 +8,7 @@ export {
   getThemeTokenMap,
   isThemeMode,
   isThemePreset,
+  kinoPreset,
   neoBrutalistPreset,
   type ResolvedColorScheme,
   resolveThemeColor,
@@ -21,7 +22,6 @@ export {
   type ThemePresetDefinition,
   type ThemePresetElevation,
   type ThemeTokenMap,
-  warmTactilePreset,
 } from "./tokens";
 
 export function getThemeVars(preset: ThemePreset, scheme: ResolvedColorScheme) {

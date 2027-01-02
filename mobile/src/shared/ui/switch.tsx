@@ -20,7 +20,7 @@ interface WebKeyEventLike {
 }
 
 const PRESET_SWITCH_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-full",
+  kino: "rounded-full",
   "editorial-slate": "rounded-full",
   "neo-brutalist": "rounded-sm",
 };

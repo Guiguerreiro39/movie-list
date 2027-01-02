@@ -21,7 +21,7 @@ const THUMB_SIZE = 20;
 const THUMB_RADIUS = THUMB_SIZE / 2;
 
 const PRESET_SLIDER_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-full",
+  kino: "rounded-full",
   "editorial-slate": "rounded-full",
   "neo-brutalist": "rounded-sm",
 };

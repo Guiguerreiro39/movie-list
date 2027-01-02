@@ -23,7 +23,7 @@ describe("Design System Single-Source Token Contract (Shared Verifier)", () => {
     expect(summary.scannedFileCount).toBeGreaterThan(20);
   });
 
-  it("enforces exact parity between DESIGN.md frontmatter, global.css, and warmTactilePreset", () => {
+  it("enforces exact parity between DESIGN.md frontmatter, global.css, and kinoPreset", () => {
     expect(verifyTokenParity(ROOT, tokensModule)).toEqual([]);
   });
 
@@ -97,8 +97,8 @@ describe("Design System Single-Source Token Contract (Shared Verifier)", () => {
 
   it("fails WCAG verification when Switch unchecked thumb or Select/DropdownMenu active surface pairs lose contrast", () => {
     const brokenThumb = structuredClone(tokensModule.THEME_PRESETS);
-    brokenThumb["warm-tactile"].light["--surface-container-high"] =
-      brokenThumb["warm-tactile"].light["--on-surface-variant"];
+    brokenThumb.kino.light["--surface-container-high"] =
+      brokenThumb.kino.light["--on-surface-variant"];
     expect(verifyWcagContrastAndSurfaces({ THEME_PRESETS: brokenThumb }).length).toBeGreaterThan(0);
 
     const brokenMenuHover = structuredClone(tokensModule.THEME_PRESETS);
