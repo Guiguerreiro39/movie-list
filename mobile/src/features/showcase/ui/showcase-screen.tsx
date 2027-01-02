@@ -116,7 +116,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 type ShowcaseTab = "tokens" | "primitives" | "overlays" | "form";
 
 const PRESET_TILE_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

@@ -13,13 +13,13 @@ import { useOptionalTheme } from "@/shared/ui/theme-provider";
 import { getOverlayFillStyle, getWebClickGuardProps } from "@/shared/ui/web-overlay";
 
 const PRESET_DIALOG_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-2xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-xl",
   "neo-brutalist": "rounded-sm",
 };
 
 const PRESET_CLOSE_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-lg",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-md",
   "neo-brutalist": "rounded-sm",
 };

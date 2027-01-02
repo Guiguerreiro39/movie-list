@@ -229,7 +229,7 @@ describe("Checkbox, RadioGroup, and Switch controls", () => {
         </RadioGroup>
         <Switch testID="sw-invalid" checked={false} invalid onCheckedChange={() => {}} />
       </>,
-      { initialPreset: "warm-tactile", initialColorScheme: "light" },
+      { initialPreset: "kino", initialColorScheme: "light" },
     );
 
     const chk = screen.getByTestId("chk-invalid");

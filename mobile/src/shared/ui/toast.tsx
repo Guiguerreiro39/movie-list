@@ -53,7 +53,7 @@ const DEFAULT_DURATION_MS = 4000;
 const MAX_VISIBLE_TOASTS = 3;
 
 const PRESET_TOAST_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

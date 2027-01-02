@@ -212,7 +212,7 @@ describe("Documentation Suite & Runtime Verification Skill Hygiene", () => {
       expect(content).toContain("ObservabilityPort");
       expect(content).toContain("traceparent");
       expect(content).toContain("X-Request-Id");
-      expect(content).toContain("warm-tactile");
+      expect(content).toContain("kino");
       expect(content).toContain("editorial-slate");
       expect(content).toContain("neo-brutalist");
       expect(content).toContain("TactilePressable");

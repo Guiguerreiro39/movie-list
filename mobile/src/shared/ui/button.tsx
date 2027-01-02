@@ -11,7 +11,7 @@ import { Text, TextClassContext } from "@/shared/ui/text";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_BUTTON_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

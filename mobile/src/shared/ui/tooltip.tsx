@@ -12,7 +12,7 @@ import { Text, TextClassContext } from "@/shared/ui/text";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_TOOLTIP_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-lg",
+  kino: "rounded-sm",
   "editorial-slate": "rounded-md",
   "neo-brutalist": "rounded-sm",
 };

@@ -10,7 +10,7 @@ import { cn, resolvePresetBorderOverride } from "@/shared/lib/utils";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_INPUT_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

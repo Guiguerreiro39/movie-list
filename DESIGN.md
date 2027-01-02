@@ -1,54 +1,55 @@
 ---
-name: Warm Tactile Studio
-defaultPreset: warm-tactile
+name: KINO — Projection Room
+description: Full-bleed 35mm cinema design system for movie & TV tracking, Vernier aperture ratings, and spoiler-safe live episode discussions.
+defaultPreset: kino
 presets:
-  - warm-tactile
+  - kino
   - editorial-slate
   - neo-brutalist
 colors:
-  background: '#fef8f4'
-  foreground: '#1d1b19'
-  surface: '#fef8f4'
-  surface-dim: '#ded9d5'
-  surface-bright: '#fef8f4'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#f8f2ef'
-  surface-container: '#f3ede9'
-  surface-container-high: '#ede7e3'
-  surface-container-highest: '#e7e1de'
-  on-surface: '#1d1b19'
-  on-surface-variant: '#59413a'
-  inverse-surface: '#32302e'
-  inverse-on-surface: '#f5f0ec'
-  outline: '#8d7168'
-  outline-variant: '#e1bfb5'
-  primary: '#a93201'
-  primary-foreground: '#ffffff'
-  primary-container: '#c7481a'
-  on-primary-container: '#fffbff'
-  primary-fixed: '#ffdbd0'
-  primary-fixed-dim: '#ffb59e'
-  secondary: '#3d6846'
+  background: '#f6f2ea'
+  foreground: '#171411'
+  surface: '#f6f2ea'
+  surface-dim: '#dfd6c7'
+  surface-bright: '#fffdf9'
+  surface-container-lowest: '#fffdf9'
+  surface-container-low: '#efe9de'
+  surface-container: '#e8e0d4'
+  surface-container-high: '#e2d9cb'
+  surface-container-highest: '#d9cfc0'
+  on-surface: '#171411'
+  on-surface-variant: '#595045'
+  inverse-surface: '#1d1916'
+  inverse-on-surface: '#f6f2ea'
+  outline: '#7e7263'
+  outline-variant: '#ddd4c4'
+  primary: '#945507'
+  primary-foreground: '#fffdf9'
+  primary-container: '#f1e3cc'
+  on-primary-container: '#573205'
+  primary-fixed: '#f9e2be'
+  primary-fixed-dim: '#f0c681'
+  secondary: '#126b4f'
   secondary-foreground: '#ffffff'
-  secondary-container: '#bcebc0'
-  on-secondary-container: '#416c4a'
-  tertiary: '#715c00'
+  secondary-container: '#d9efe7'
+  on-secondary-container: '#0d4e3a'
+  tertiary: '#8f5800'
   tertiary-foreground: '#ffffff'
-  tertiary-container: '#c7a938'
-  on-tertiary-container: '#4d3e00'
-  tertiary-fixed: '#ffe17a'
-  destructive: '#ba1a1a'
+  tertiary-container: '#efe1c7'
+  on-tertiary-container: '#523205'
+  tertiary-fixed: '#fce2ae'
+  destructive: '#b8352b'
   destructive-foreground: '#ffffff'
-  destructive-container: '#ffdad6'
-  on-destructive-container: '#93000a'
-  success: '#3d6846'
+  destructive-container: '#fbe4e1'
+  on-destructive-container: '#821912'
+  success: '#126b4f'
   success-foreground: '#ffffff'
-  success-container: '#bcebc0'
-  on-success-container: '#416c4a'
-  warning: '#715c00'
+  success-container: '#d9efe7'
+  on-success-container: '#0d4e3a'
+  warning: '#8f5800'
   warning-foreground: '#ffffff'
-  warning-container: '#ffe17a'
-  on-warning-container: '#4d3e00'
+  warning-container: '#efe1c7'
+  on-warning-container: '#523205'
   info: '#1d669f'
   info-foreground: '#ffffff'
   info-container: '#d9ecff'
@@ -56,71 +57,71 @@ colors:
   scrim: '#000000'
 typography:
   display-lg:
-    fontFamily: Quicksand-Bold
+    fontFamily: Fraunces-Bold
     fontSize: 48
     fontWeight: '700'
     lineHeight: 56
     letterSpacing: -0.96
   headline-xl:
-    fontFamily: Quicksand-Bold
+    fontFamily: Fraunces-Bold
     fontSize: 40
     fontWeight: '700'
     lineHeight: 48
     letterSpacing: -0.8
   headline-lg:
-    fontFamily: Quicksand-Bold
+    fontFamily: Fraunces-Bold
     fontSize: 32
     fontWeight: '700'
     lineHeight: 40
   headline-md:
-    fontFamily: Quicksand-SemiBold
+    fontFamily: Fraunces-SemiBold
     fontSize: 24
     fontWeight: '600'
     lineHeight: 32
   headline-sm:
-    fontFamily: Quicksand-SemiBold
+    fontFamily: Fraunces-SemiBold
     fontSize: 20
     fontWeight: '600'
     lineHeight: 28
   title-md:
-    fontFamily: Quicksand-SemiBold
+    fontFamily: PlusJakartaSans-SemiBold
     fontSize: 20
     fontWeight: '600'
     lineHeight: 28
   body-lg:
-    fontFamily: Quicksand-Medium
+    fontFamily: PlusJakartaSans-Medium
     fontSize: 18
     fontWeight: '500'
     lineHeight: 28
   body-md:
-    fontFamily: Quicksand-Regular
+    fontFamily: PlusJakartaSans-Regular
     fontSize: 16
     fontWeight: '400'
     lineHeight: 24
   body-sm:
-    fontFamily: Quicksand-Regular
+    fontFamily: PlusJakartaSans-Regular
     fontSize: 14
     fontWeight: '400'
     lineHeight: 20
   label-lg:
-    fontFamily: Quicksand-Bold
+    fontFamily: PlusJakartaSans-Bold
     fontSize: 14
     fontWeight: '700'
     lineHeight: 16
     letterSpacing: 0.7
   label-md:
-    fontFamily: Quicksand-SemiBold
+    fontFamily: PlusJakartaSans-SemiBold
     fontSize: 12
     fontWeight: '600'
     lineHeight: 16
   label-sm:
-    fontFamily: Quicksand-Bold
+    fontFamily: PlusJakartaSans-Bold
     fontSize: 12
     fontWeight: '700'
     lineHeight: 16
     letterSpacing: 0.6
 rounded:
-  seed: 12
+  seed: 4
   xs: 4
   sm: 6
   md: 8
@@ -137,129 +138,81 @@ spacing:
   md: 24
   lg: 48
   xl: 80
-  gutter: 16
-  margin-screen: 16
+  gutter: 14
+  margin-screen: 18
 ---
 
-# Mobile Design System Contract (`DESIGN.md`)
+# KINO — Projection Room (`DESIGN.md`)
 
-## Single-Source Theme Architecture
+## Overview
 
-`movie-list-mobile` enforces a strict **Single-Source Theme Architecture** (`ADR 0006`) adapted for React Native and Expo SDK 52+:
+**KINO — Projection Room** is the visual identity of `movie-list-mobile`: a calm, full-bleed 35mm cinema screening room designed for tracking movies and series, logging nuanced ratings, and joining spoiler-safe real-time episode discussions. Inspired by Criterion/MUBI theatrical programs rather than cluttered card-box streaming grids, KINO melts full-bleed stills directly into carbon-obsidian surfaces, sets dramatic hierarchy with `Fraunces` Roman/Italic paired against `Plus Jakarta Sans` and `JetBrains Mono`, and anchors interaction in crisp `1px` warm hairline rules.
 
-1. **Layer 1: Dual Token Specification & Presets**:
-   - High-level design tokens are specified in this `DESIGN.md` contract with canonical OKLCH coordinates (for perceptual fidelity and parity with `tanstack-open-api`) alongside space-separated HSL channels (`H S% L%`).
-   - Root defaults are defined in `global.css` and runtime preset objects are defined in `src/shared/lib/theme/presets.ts` (`warmTactilePreset`, `editorialSlatePreset`, `neoBrutalistPreset`).
-2. **Layer 2: Tailwind Configuration (`tailwind.config.ts`)**:
-   - NativeWind v4 (Tailwind v3.4.x) binds semantic tokens to utility classes using `hsl(var(--<token>) / <alpha-value>)`. This guarantees that Tailwind opacity modifiers (e.g., `bg-primary/80`, `border-outline-variant/40`, `text-on-surface-variant/70`) compile natively on iOS and Android without runtime color parsing defects.
-3. **Layer 3: Zero Hardcoded Styles**:
-   - Feature screens, route façades, and shared UI primitives MUST NEVER use arbitrary color classes (`bg-[#...]`, `text-[#...]`) or inline style color literals (`{ color: '#...' }`).
-   - All styling must consume semantic design tokens (`bg-surface`, `bg-card`, `text-foreground`, `text-primary`, `border-outline-variant`). CI verifies token hygiene via Vitest.
+`movie-list-mobile` enforces a strict **Single-Source Theme Architecture** (`ADR-0006`) compiled via NativeWind v4 (`global.css`, `tailwind.config.ts`, `src/shared/lib/theme/presets.ts`, zero hardcoded color literals). Three runtime presets remain switchable without restart:
 
----
+1. **`kino` (Default — Projection Room)**: Carbon obsidian dark-first cinema planes (`#090807`), 35mm Tungsten Gold primary (`#e8a849`), Phosphor Verdigris live sync (`#36c295`), sharp architectural corners (`4px`), flat hairline depth (`boxShadow: none`), and warm Archival Linen light polarity (`#f6f2ea`).
+2. **`editorial-slate`**: Cool slate neutrals, deep indigo primary (`#1640cc`), structured radii, subtle 2px offset shadow, and crisp micro-press.
+3. **`neo-brutalist`**: High-contrast graphic surfaces, electric cobalt primary (`#0044eb`), chartreuse secondary (`#c2d11e`), stark 2px borders, hard 4px offset shadows, and deep mechanical press.
 
-## Brand, Aesthetic & Built-In Presets
+## Colors
 
-The default mobile visual identity is **Warm Tactile Studio (`warm-tactile`)**: an editorial, high-craft mobile workspace combining warm parchment surfaces, organic rounded geometry (`--radius: 12px`), and physical tactile feedback (`shadow-tactile` offset elevation and spring-depressed `TactilePressable` buttons with subtle haptics).
+Frontmatter holds the Archival Linen light polarity values for automated hex-to-HSL parity verification with `kinoPreset.light` and `global.css` `:root`. Carbon Obsidian dark mode is the primary cinema viewing experience.
 
-Three built-in theme presets are provided out of the box, switchable at runtime without app restarts:
+- **Dark Mode — Carbon Obsidian (Primary Cinema Polarity)**:
+  - Canvas & Surface Planes: Ground (`#090807`), Low Surface (`#141210`), Card (`#1a1714`), Container (`#1f1c19`), Popover (`#25211e`), High Surface (`#2a2622`), Highest Track (`#332e29`).
+  - Ink & Hairlines: Archival Ivory (`#f4efe6`), Warm Ash (`#bdB3a4`), Hairline Rule (`#2e2924`), Strong Outline (`#968674`).
+  - Accents & Status: 35mm Tungsten Gold primary (`#e8a849`) with Dark Espresso ink (`#120d05`); Phosphor Verdigris live/success (`#36c295`) on Deep Pine container (`#15372b`); Cinema Crimson destructive (`#df594e`) on Umber container (`#4d1c18`); Warm Amber warning (`#f0be5b`); Slate Cyan info (`#66b8eb`).
+- **Light Mode — Archival Linen**:
+  - Canvas & Surface Planes: Ground (`#f6f2ea`), Crisp Paper (`#fffdf9`), Low (`#efe9de`), Container (`#e8e0d4`), High (`#e2d9cb`), Highest (`#d9cfc0`).
+  - Ink & Hairlines: Deep Espresso (`#171411`), Warm Charcoal (`#595045`), Hairline (`#ddd4c4`), Strong Outline (`#7e7263`).
+  - Accents & Status: Burnished Tungsten primary (`#945507`) with Cream ink (`#fffdf9`); Deep Pine live/success (`#126b4f`) on Mint Mist container (`#d9efe7`); Crimson destructive (`#b8352b`) on Blush container (`#fbe4e1`).
+- **Mode-Invariant Overlay Scrim (`scrim`)**: Pure black channel (`#000000`) consumed exclusively with opacity modifiers (`bg-scrim/50`, `bg-scrim/55`, `bg-scrim/25`, `bg-scrim/20`) behind dialogs, sheets, popovers, selects, and menus.
 
-1. **`warm-tactile` (Default)**:
-   - *Personality*: Warm, artisanal, grounded. Terracotta primary (`hsl(16 99% 33%)`), sage secondary (`hsl(133 26% 33%)`), warm parchment background (`hsl(24 75% 98%)`), and soft earth outlines.
-   - *Geometry & Elevation*: Soft organic radii (`rounded-2xl` cards, `rounded-xl` buttons), warm 4px offset shadow (`shadow-tactile`), and 2px diagonal spring press translation.
-2. **`editorial-slate`**:
-   - *Personality*: Cool, technical, journalistic. Deep indigo primary (`hsl(226 80% 44%)`), slate neutrals, crisp white surfaces, and subtle cool outlines.
-   - *Geometry & Elevation*: Clean structured radii (`rounded-xl` cards, `rounded-lg` buttons), subtle 2px offset shadow, and 1px crisp press translation.
-3. **`neo-brutalist`**:
-   - *Personality*: High-energy, bold, graphic. Electric cobalt primary (`hsl(223 100% 46%)`), chartreuse secondary/accent (`hsl(65 75% 47%)`), stark near-black outlines (`hsl(0 0% 2%)`, 2px solid borders), saturated accents, and stark high-contrast typography.
-   - *Geometry & Elevation*: Hard angular corners (`rounded-none` or `rounded-sm`), prominent 4px hard black offset shadows (`boxShadow: 4px 4px 0px 0px #000`), and deep 4px mechanical button depression.
+## Typography
 
----
+- **Display Roman (`Fraunces-Bold`, `Fraunces-SemiBold`)**: Wordmark, film/episode titles, section headings, and large Vernier rating readouts (`display-lg`, `headline-xl`, `headline-lg`, `headline-md`, `headline-sm`).
+- **Display Italic (`Fraunces-Italic`)**: Director credits, whispered live viewer quotes, editorial pull-lines, and active mood descriptors.
+- **UI & Body (`PlusJakartaSans-Regular`, `PlusJakartaSans-Medium`, `PlusJakartaSans-SemiBold`, `PlusJakartaSans-Bold`)**: Synopses, margin discussion notes, form controls, navigation tab labels, and CTAs (`title-md`, `body-lg`, `body-md`, `body-sm`, `label-lg`, `label-md`, `label-sm`).
+- **Monospace (`JetBrainsMono-Regular`, `JetBrainsMono-Bold`)**: Episode codes (`S02E06`), live watch-sync clocks (`28:14`), timeline notches, spine numbers (`#042`), request/trace IDs, and tabular scores.
+- **Bundled Hydration & Iconography**: All font weights are packaged via `@expo-google-fonts/fraunces`, `@expo-google-fonts/plus-jakarta-sans`, and `@expo-google-fonts/jetbrains-mono` and loaded inside `useAppBootstrap` before splash screen dismissal. Icons standardize on **`lucide-react-native`** styled via `cssInterop`.
 
-## Semantic Surface & Color Architecture
+## Layout
 
-Color roles follow a strict hierarchical taxonomy:
+- **Top Chrome**: Minimal hairline bar pairing the authored 35mm Aperture mark + `KINO` wordmark (`Fraunces-Bold`) with a quiet live-hall readout (`Hall 1 · 142 synced`)—zero boxy bordered status pills.
+- **Program (Discovery)**: Edge-to-edge full-bleed anamorphic cinema still melting vertically into `#090807` (or `#f6f2ea` light) behind one primary Tungsten Gold CTA + minimal bookmark toggle; horizontal `16:9` Screening Halls strip carrying spoiler-safe italic viewer whispers; full-width Critic Pick editorial strip; staggered 2-column poster gallery with clean title lockups.
+- **Hall (Title/Episode Detail & Live Discussion)**: Full-bleed melted header with compact inset poster and underlined episode switcher (`S02E05`–`S02E08`); inline Vernier Aperture Rating Scale with screening receipt; 35mm Timeline Spoiler Curtain with comment-density ticks, live `Sync TV Clock`, and hairline margin notes / Shutter Veil spoiler bars.
+- **Diary (Watchlist)**: 7-day film-frame screening strip, underlined filter tabs (`Watching` / `Queue` / `Logged`), and hairline-separated rows featuring interactive 35mm Sprocket Episode Strips.
+- **Bottom Tab Bar**: Classic translucent native cinema tab bar (`Program`, `Hall`, `Diary`, `System`) anchored over scrolling content with crisp `lucide-react-native` icons, compact `Plus Jakarta Sans` labels, Tungsten Gold active tint (`#e8a849` dark / `#945507` light), and a subtle verdigris live dot on `Hall`.
 
-- **Canvas & Surface Containers**:
-  - `background`: Screen canvas backdrop behind scroll views and route layouts.
-  - `surface`: Base surface layer for content areas and cards.
-  - `surface-container-lowest`: Pure clean white/black containers for elevated cards and modals.
-  - `surface-container-low` / `surface-container`: Subtle recessed sections, task lists, and neutral badges.
-  - `surface-container-high` / `surface-container-highest`: Floating drawers, action sheets, and elevated overlays.
-- **Content & Text (`on-*`)**:
-  - `foreground` / `on-surface`: High-contrast body text adhering to WCAG AAA/AA standards (`>= 4.5:1`).
-  - `on-surface-variant`: Secondary metadata, timestamps, subtitles, and placeholder hints.
-  - `outline`: High-contrast structural dividers and form control borders (`>= 3:1` contrast).
-  - `outline-variant`: Subtle card dividers, table borders, and disabled indicators.
-- **Status & Feedback Pairs**:
-  - Every status token defines an intentional pair: container + content (`success` + `success-foreground`, `success-container` + `on-success-container`, `destructive` + `destructive-foreground`, `warning`, `info`).
-- **Overlay Scrim (`scrim`)**:
-  - Mode-invariant dark backdrop channel (`--scrim: 0 0% 0%`) consumed with opacity modifiers (`bg-scrim/50`, `bg-scrim/55`, `bg-scrim/25`, `bg-scrim/20`) behind dialogs, alert dialogs, sheets, selects, popovers, and dropdown menus so dark-mode overlays dim comfortably instead of turning milky white.
+## Elevation & Depth
 
----
+KINO uses **strictly flat editorial depth**: zero blurred drop shadows and zero nested card containers (`boxShadow: "none"`, `borderWidth: 1` on `kinoPreset`). Visual hierarchy comes from full-bleed vertical gradient scrims, calibrated dark surface lightness steps (`3%` → `7%` → `9%` → `11%` → `13%`), generous breathing room, and crisp `1px` warm hairline rules (`#2e2924` dark / `#ddd4c4` light). Secondary presets (`editorial-slate`, `neo-brutalist`) retain their respective offset shadow physics via `TactilePressable`.
 
-## Typography & Iconography
+## Shapes
 
-- **Font Families**:
-  - `font-sans` & `font-display`: `Quicksand` (`Quicksand-Regular`, `Quicksand-Medium`, `Quicksand-SemiBold`, `Quicksand-Bold`).
-  - `font-mono`: `JetBrains Mono` (`JetBrainsMono-Regular`, `JetBrainsMono-Bold`) for request IDs, trace IDs, SSE event logs, and file hashes.
-- **Asynchronous Font Hydration**:
-  - Font assets are loaded via `expo-font` inside `src/app/bootstrap.ts`.
-  - `useAppBootstrap` gates native splash screen dismissal until font assets are fully loaded and cached, falling back to system fonts if asset resolution encounters an error.
-- **Iconography**:
-  - Standardized on **`lucide-react-native`**.
-  - Styled with `cssInterop` so icons inherit Tailwind color (`text-primary`, `text-on-surface-variant`) and size classes (`size-4`, `size-5`, `size-6`).
+Sharp, architectural 35mm cinema geometry:
+- `0px`: Full-bleed projection stills and edge-to-edge hairline dividers.
+- `4px` (`rounded-xs`, `seed`): Primary cards, buttons, inputs, dialogs, alerts, tabs, sprocket episode frames, and film posters.
+- `6px` (`rounded-sm`): Sheets, popovers, dropdown menus, and tooltips.
+- `9999px` (`rounded-full`): Reserved exclusively for tiny live indicator dots, `Switch` tracks/thumbs, and `Slider` thumbs.
 
----
+## Components
 
-## Elevation, Tactile Shadows & Physical Feedback
+- **Shared Reusables & Theme Primitives**:
+  - `ThemeProvider` (`src/shared/ui/theme-provider.tsx`) injects active preset CSS vars via NativeWind `vars()`, persists preset/mode in MMKV, and syncs `expo-status-bar` and native window background colors (`#090807` dark / `#f6f2ea` light in `app.json`).
+  - `TactilePressable` (`src/shared/ui/tactile-pressable.tsx`) adapts physical feedback per preset (`{ x: 0, y: 1 }` crisp press with light haptic on `kino`, diagonal shadow compression on `editorial-slate` / `neo-brutalist`).
+  - `Button`, `Card`, `Input`, `Textarea`, `Select`, `Dialog`, `AlertDialog`, `Sheet`, `Popover`, `DropdownMenu`, `Tooltip`, `Tabs`, `Accordion`, `Badge`, `Alert`, `Toast`, `Switch`, `Checkbox`, `Slider`, `Skeleton`, and `LiveQueryBadge` consume semantic tokens and per-preset radius maps strictly.
+- **KINO Domain Primitives (Target Feature Patterns)**:
+  - **35mm Timeline Spoiler Curtain & Sync TV Clock**: Graduated episode timeline showing spoiler-safe vertical comment-density notches. Enabling `Sync TV Clock` advances the playhead in real time while watching on TV, unlocking margin notes automatically.
+  - **Shutter Veil Cards**: Future comments appear behind a subtle shutter-slit emblem showing minutes ahead (`12m ahead · 40:22`) with a calm `Lift shutter` tap target.
+  - **Vernier Aperture Rating Scale**: Graduated tick marks (`5.0`–`10.0` in `0.5` steps) paired with a large `Fraunces` readout, `−0.5`/`+0.5` nudges, underlined italic mood tags, and a compact Screening Receipt line.
+  - **Sprocket-Frame Episode Strip**: Individual numbered frame tiles per episode—watched frames glow Tungsten Gold and the next unwatched frame stays outlined and tappable for 1-tap logging.
 
-Mobile touch screens lack mouse hover states (`:hover`). Tactile realism is achieved through physical elevation and dynamic press physics:
+## Do's and Don'ts
 
-- **Static Elevation (`shadow-tactile`)**:
-  - Utilizes React Native 0.76 New Architecture `boxShadow`:
-    `boxShadow: '4px 4px 0px 0px rgba(29, 27, 25, 0.1)'` (or `#000` in neo-brutalist).
-  - Paired with `border border-outline-variant` to guarantee crisp visibility across diverse display gamuts and legacy Android runtimes.
-- **Interactive Action Physics (`TactilePressable`)**:
-  - Interactive buttons and cards wrap `TactilePressable` (`src/shared/ui/tactile-pressable.tsx`).
-  - On press down:
-    1. Triggers immediate `expo-haptics` feedback: `Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)`.
-    2. Depresses the component diagonally (`translateX: 2, translateY: 2` or `4, 4`) using `react-native-reanimated` spring physics (`withSpring({ damping: 12, stiffness: 300 })`).
-  - On press release: Springs effortlessly back to rest position (`0, 0`).
-
----
-
-## Runtime Theme Switching & Native Synchronization
-
-- **`ThemeProvider` (`src/shared/ui/theme-provider.tsx`)**:
-  - Mounted at the Composition Root (`createAppComposition`).
-  - Exposes `useTheme()` with `preset`, `setPreset`, `colorScheme`, and `setColorScheme`.
-  - Persists active preset in Query Cache Tier (MMKV) and reads initial theme synchronously before first screen render.
-  - Injects active preset CSS variables into the root `<View style={[themeVars, { flex: 1 }]}>` using NativeWind's `vars()` utility.
-- **System Chrome & Status Bar Sync**:
-  - Automatically synchronizes `expo-status-bar` (`style="dark" | "light"`) with the active theme and color mode.
-  - Updates the native root window background color to match `--background`, eliminating white background flashes during native stack navigation push/pop transitions.
-
----
-
-## Core Component Specifications
-
-- **`TactilePressable` (`src/shared/ui/tactile-pressable.tsx`)**: The mechanical press primitive combining Reanimated spring transforms and `expo-haptics`.
-- **`Button` (`src/shared/ui/button.tsx`)**:
-  - `default`: `bg-primary text-primary-foreground rounded-xl font-bold` wrapped in `TactilePressable`.
-  - `secondary`: `bg-secondary-container text-on-secondary-container rounded-xl font-semibold`.
-  - `outline`: `border border-outline-variant bg-surface-container-lowest text-foreground rounded-xl` wrapped in `TactilePressable`.
-  - `destructive`: `bg-destructive text-destructive-foreground rounded-xl font-bold` wrapped in `TactilePressable`.
-- **`Card` (`src/shared/ui/card.tsx`)**: `rounded-2xl border border-outline-variant bg-card text-card-foreground shadow-tactile`.
-- **`Input` & Form Controls (`src/shared/ui/input.tsx`)**: `rounded-xl border border-outline-variant bg-surface-container-lowest text-foreground px-4 py-3 focus:border-primary`.
-- **`LiveQueryBadge` (`src/shared/ui/live-query-badge.tsx`)**: Realtime connection status pill with semantic status containers (`bg-success-container text-on-success-container` when connected, `bg-warning-container text-on-warning-container` when connecting, `bg-destructive-container text-on-destructive-container` on error).
-- **`ShowcaseScreen` (`src/features/showcase/ui/showcase-screen.tsx`)**: Reference showcase screen demonstrating live preset switching, color swatches, typography scale, overlays via `<PortalHost />`, form primitives, and tactile button physics.
-
----
-
-## Automated Token Drift & Hygiene Verification
-
-Token integrity is governed by a single shared verification module (`src/test/design-token-verifier.ts`) executed by both the standalone CLI (`pnpm verify:tokens` / `scripts/verify-design-tokens.mjs`) and automated Vitest contract tests (`src/test/design-tokens.test.ts`):
-1. **Schema & Parity Validation**: Asserts that all color tokens (including `--scrim`), typography scales, font weight mappings, radii, and presets declared in `DESIGN.md` match `tailwind.config.ts`, `global.css`, and `src/shared/lib/theme/presets.ts` with exact `warm-tactile` parity.
-2. **WCAG AA Contrast & Surface Separation**: Verifies `>= 4.5:1` contrast for all semantic text pairs, `>= 3.0:1` for `outline` borders across all 3 presets × light/dark, and distinct dark-mode surface elevation steps (`background`, `surface-container-low`, `card`, `surface-container`, `popover`).
-3. **Full-Repo Hygiene Rule**: Ensures zero hardcoded color literals (`#...`, `rgb(...)`, `hsl(...)`) or raw Tailwind palette classes exist in production files under `app/`, `src/app/`, `src/features/`, and `src/shared/ui/`.
+- **Do** let film and series artwork bleed edge-to-edge and melt smoothly into `#090807` (dark) or `#f6f2ea` (light).
+- **Do** separate sections with whitespace and `1px` warm hairline rules instead of wrapping every block in a rounded box.
+- **Do** keep `Fraunces-Italic` purposeful (credits, whispers, mood descriptors) and `JetBrains Mono` strictly for timecodes, episode codes, IDs, and tabular scores.
+- **Do** maintain WCAG AA contrast (`>= 4.5:1` text, `>= 3.0:1` UI borders) and run `pnpm verify:tokens` after any token edit.
+- **Don't** add eyebrow/kicker labels above headings.
+- **Don't** reintroduce pill-button rows, bordered `LIVE` status pills, chat-bubble boxes, or arbitrary hardcoded hex/RGB/HSL literals inside `app/`, `src/app/`, `src/features/`, or `src/shared/ui/`.

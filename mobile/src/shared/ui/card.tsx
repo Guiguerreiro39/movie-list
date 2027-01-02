@@ -10,7 +10,7 @@ import { Text, TextClassContext, type TextProps } from "@/shared/ui/text";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_CARD_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-2xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-xl",
   "neo-brutalist": "rounded-sm",
 };

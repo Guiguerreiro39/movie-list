@@ -12,6 +12,8 @@ const twMerge = extendTailwindMerge({
             "sans-semibold",
             "sans-bold",
             "display",
+            "display-semibold",
+            "display-italic",
             "mono",
             "mono-bold",
           ],

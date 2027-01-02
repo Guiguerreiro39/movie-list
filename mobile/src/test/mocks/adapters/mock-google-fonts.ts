@@ -1,6 +1,9 @@
-export const Quicksand_400Regular = 101;
-export const Quicksand_500Medium = 102;
-export const Quicksand_600SemiBold = 103;
-export const Quicksand_700Bold = 104;
+export const Fraunces_600SemiBold = 101;
+export const Fraunces_700Bold = 102;
+export const Fraunces_400Regular_Italic = 103;
+export const PlusJakartaSans_400Regular = 111;
+export const PlusJakartaSans_500Medium = 112;
+export const PlusJakartaSans_600SemiBold = 113;
+export const PlusJakartaSans_700Bold = 114;
 export const JetBrainsMono_400Regular = 201;
 export const JetBrainsMono_700Bold = 202;

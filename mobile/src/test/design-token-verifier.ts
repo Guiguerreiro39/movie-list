@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const CANONICAL_PRESETS = ["warm-tactile", "editorial-slate", "neo-brutalist"] as const;
+export const CANONICAL_PRESETS = ["kino", "editorial-slate", "neo-brutalist"] as const;
 
 export const SEMANTIC_ALIAS_COLORS = [
   "card",
@@ -456,34 +456,34 @@ export function verifyTokenParity(rootDir: string, tokensModule: PresetsHolderLi
   const rootTokens = extractCssBlockTokens(rootBlock);
   const darkTokens = extractCssBlockTokens(darkBlock);
 
-  const warmTactile = tokensModule.THEME_PRESETS["warm-tactile"];
-  if (!warmTactile?.light || !warmTactile.dark) {
-    failures.push("warm-tactile preset missing light/dark palettes");
+  const kinoPreset = tokensModule.THEME_PRESETS.kino;
+  if (!kinoPreset?.light || !kinoPreset.dark) {
+    failures.push("kino preset missing light/dark palettes");
     return failures;
   }
 
-  // Exact string parity between global.css and warmTactilePreset
+  // Exact string parity between global.css and kinoPreset
   for (const token of allColorTokens) {
     const cssVar = `--${token}`;
-    if (rootTokens[cssVar] !== warmTactile.light[cssVar]) {
+    if (rootTokens[cssVar] !== kinoPreset.light[cssVar]) {
       failures.push(
-        `global.css :root ${cssVar} ("${rootTokens[cssVar] ?? "missing"}") does not match warmTactilePreset.light ("${warmTactile.light[cssVar] ?? "missing"}")`,
+        `global.css :root ${cssVar} ("${rootTokens[cssVar] ?? "missing"}") does not match kinoPreset.light ("${kinoPreset.light[cssVar] ?? "missing"}")`,
       );
     }
-    if (darkTokens[cssVar] !== warmTactile.dark[cssVar]) {
+    if (darkTokens[cssVar] !== kinoPreset.dark[cssVar]) {
       failures.push(
-        `global.css .dark ${cssVar} ("${darkTokens[cssVar] ?? "missing"}") does not match warmTactilePreset.dark ("${warmTactile.dark[cssVar] ?? "missing"}")`,
+        `global.css .dark ${cssVar} ("${darkTokens[cssVar] ?? "missing"}") does not match kinoPreset.dark ("${kinoPreset.dark[cssVar] ?? "missing"}")`,
       );
     }
   }
 
-  // Hex <-> HSL parity between DESIGN.md frontmatter and warmTactilePreset.light
+  // Hex <-> HSL parity between DESIGN.md frontmatter and kinoPreset.light
   for (const [token, hex] of Object.entries(spec.colorHexMap)) {
     const cssVar = `--${token}`;
-    const presetVal = warmTactile.light[cssVar];
+    const presetVal = kinoPreset.light[cssVar];
     const presetHsl = parseHslChannels(presetVal);
     if (!presetHsl) {
-      failures.push(`warmTactilePreset.light missing valid HSL for ${cssVar}`);
+      failures.push(`kinoPreset.light missing valid HSL for ${cssVar}`);
       continue;
     }
     const designHsl = hexToHsl(hex);
@@ -497,7 +497,7 @@ export function verifyTokenParity(rootDir: string, tokensModule: PresetsHolderLi
 
     if ((hueRelevant && hueDiff > 2) || satDiff > 2 || lightDiff > 2) {
       failures.push(
-        `DESIGN.md frontmatter ${token} (${hex} -> ${designHsl.h} ${designHsl.s}% ${designHsl.l}%) drifted from warmTactilePreset.light (${presetVal})`,
+        `DESIGN.md frontmatter ${token} (${hex} -> ${designHsl.h} ${designHsl.s}% ${designHsl.l}%) drifted from kinoPreset.light (${presetVal})`,
       );
     }
   }

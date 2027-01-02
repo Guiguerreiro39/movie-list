@@ -11,13 +11,13 @@ import { Text, TextClassContext } from "@/shared/ui/text";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_TABS_LIST_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };
 
 const PRESET_TABS_TRIGGER_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-lg",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-md",
   "neo-brutalist": "rounded-sm",
 };

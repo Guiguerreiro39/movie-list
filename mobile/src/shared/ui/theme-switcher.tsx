@@ -13,7 +13,7 @@ import { Text } from "@/shared/ui/text";
 import { useTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_TILE_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

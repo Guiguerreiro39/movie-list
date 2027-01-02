@@ -25,7 +25,7 @@ export interface UploadProgressListProps {
 }
 
 const PRESET_ITEM_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-xl",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-lg",
   "neo-brutalist": "rounded-sm",
 };

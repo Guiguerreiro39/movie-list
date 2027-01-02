@@ -136,26 +136,26 @@ describe("ThemeProvider tri-layer theme mirroring", () => {
 
   it("mirrors active preset and color scheme into React Navigation ThemeProvider and SystemUI", async () => {
     renderWithProviders(<ThemeControls />, {
-      initialPreset: "warm-tactile",
+      initialPreset: "kino",
       initialColorScheme: "light",
     });
 
     expect(mockRouterState.navigationTheme).toMatchObject({
       dark: false,
       colors: {
-        primary: resolveThemeColor("warm-tactile", "light", "primary"),
-        background: resolveThemeColor("warm-tactile", "light", "background"),
-        card: resolveThemeColor("warm-tactile", "light", "surface-container-low"),
-        text: resolveThemeColor("warm-tactile", "light", "foreground"),
-        border: resolveThemeColor("warm-tactile", "light", "outline-variant"),
-        notification: resolveThemeColor("warm-tactile", "light", "destructive"),
+        primary: resolveThemeColor("kino", "light", "primary"),
+        background: resolveThemeColor("kino", "light", "background"),
+        card: resolveThemeColor("kino", "light", "surface-container-low"),
+        text: resolveThemeColor("kino", "light", "foreground"),
+        border: resolveThemeColor("kino", "light", "outline-variant"),
+        notification: resolveThemeColor("kino", "light", "destructive"),
       },
     });
     expect(mockRouterState.navigationTheme?.fonts).toBeDefined();
 
     await waitFor(async () => {
       expect(await SystemUI.getBackgroundColorAsync()).toBe(
-        resolveThemeColor("warm-tactile", "light", "background"),
+        resolveThemeColor("kino", "light", "background"),
       );
     });
 
@@ -196,7 +196,7 @@ describe("ThemeProvider tri-layer theme mirroring", () => {
     });
 
     renderWithProviders(<ThemeControls />, {
-      initialPreset: "warm-tactile",
+      initialPreset: "kino",
       initialColorScheme: "system",
     });
 
@@ -206,13 +206,11 @@ describe("ThemeProvider tri-layer theme mirroring", () => {
       expect(mockNativeWindState.lastSetColorScheme).toBe("dark");
     });
 
-    const warmDarkTokens = getThemeTokenMap("warm-tactile", "dark");
+    const warmDarkTokens = getThemeTokenMap("kino", "dark");
     expect(webEnv.cssProperties.get("--background")).toBe(warmDarkTokens["--background"]);
     expect(webEnv.cssProperties.get("--primary")).toBe(warmDarkTokens["--primary"]);
     expect(webEnv.cssProperties.get("--scrim")).toBe("0 0% 0%");
-    expect(webEnv.styleObj.backgroundColor).toBe(
-      resolveThemeColor("warm-tactile", "dark", "background"),
-    );
+    expect(webEnv.styleObj.backgroundColor).toBe(resolveThemeColor("kino", "dark", "background"));
 
     // Switching presets on Web updates root document variables for Radix portals immediately
     fireEvent.press(screen.getByTestId("btn-brutalist"));

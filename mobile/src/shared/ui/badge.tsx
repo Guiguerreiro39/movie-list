@@ -11,7 +11,7 @@ import { Text, TextClassContext } from "@/shared/ui/text";
 import { useOptionalTheme } from "@/shared/ui/theme-provider";
 
 const PRESET_BADGE_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-full",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-full",
   "neo-brutalist": "rounded-sm",
 };

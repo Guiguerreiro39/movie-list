@@ -25,12 +25,15 @@ describe("RootLayout startup chrome, fonts, and themed navigation", () => {
     });
 
     expect(Object.keys(mockExpoFont.loadedFontMaps[0] ?? {}).sort()).toEqual([
+      "Fraunces-Bold",
+      "Fraunces-Italic",
+      "Fraunces-SemiBold",
       "JetBrainsMono-Bold",
       "JetBrainsMono-Regular",
-      "Quicksand-Bold",
-      "Quicksand-Medium",
-      "Quicksand-Regular",
-      "Quicksand-SemiBold",
+      "PlusJakartaSans-Bold",
+      "PlusJakartaSans-Medium",
+      "PlusJakartaSans-Regular",
+      "PlusJakartaSans-SemiBold",
     ]);
 
     expect(mockRouterState.stackScreenOptions).toMatchObject({
@@ -59,7 +62,7 @@ describe("RootLayout startup chrome, fonts, and themed navigation", () => {
     expect(source).not.toContain("SafeAreaProvider");
   });
 
-  it("configures expo-splash-screen light and dark backgrounds aligned with warm-tactile", () => {
+  it("configures expo-splash-screen light and dark backgrounds aligned with kino", () => {
     const appJson = JSON.parse(fs.readFileSync(path.join(ROOT, "app.json"), "utf8")) as {
       expo: {
         plugins: Array<string | [string, Record<string, unknown>]>;
@@ -72,9 +75,9 @@ describe("RootLayout startup chrome, fonts, and themed navigation", () => {
     expect(Array.isArray(splashEntry)).toBe(true);
 
     const splashConfig = (splashEntry as [string, Record<string, unknown>])[1];
-    expect(splashConfig.backgroundColor).toBe("#fef8f4");
+    expect(splashConfig.backgroundColor).toBe("#f6f2ea");
     expect(splashConfig.dark).toMatchObject({
-      backgroundColor: "#120e0d",
+      backgroundColor: "#090807",
       image: "./assets/images/splash-icon.png",
     });
   });

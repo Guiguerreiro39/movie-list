@@ -23,13 +23,13 @@ import { useOptionalTheme } from "@/shared/ui/theme-provider";
 import { getOverlayFillStyle, getWebClickGuardProps } from "@/shared/ui/web-overlay";
 
 const PRESET_SHEET_TOP_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-t-3xl",
+  kino: "rounded-t-sm",
   "editorial-slate": "rounded-t-2xl",
   "neo-brutalist": "rounded-t-sm",
 };
 
 const PRESET_CLOSE_RADIUS: Record<ThemePreset, string> = {
-  "warm-tactile": "rounded-lg",
+  kino: "rounded-xs",
   "editorial-slate": "rounded-md",
   "neo-brutalist": "rounded-sm",
 };
